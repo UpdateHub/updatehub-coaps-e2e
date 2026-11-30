@@ -1,0 +1,34 @@
+From b4ed1340f46a5e0b1051ab0fbf101edb757ec7ef Mon Sep 17 00:00:00 2001
+From: Otavio Salvador <otavio@ossystems.tech>
+Date: Thu, 26 Nov 2026 16:30:30 -0300
+Subject: [PATCH 1/5] mgmt: updatehub: report start_coap_client() failures
+
+ret holds 0 after the server name resolves, and the error paths that
+follow do not change it. A failure to create the socket, set a TLS
+option, connect or prepare the poll descriptors therefore skipped
+cleanup_connection() and returned success, so the caller sent CoAP
+requests on a socket that was not usable and leaked it.
+
+Reset ret after the name resolves so that these paths report the
+failure and close the socket.
+
+Signed-off-by: Otavio Salvador <otavio@ossystems.tech>
+---
+ subsys/mgmt/updatehub/updatehub.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/subsys/mgmt/updatehub/updatehub.c b/subsys/mgmt/updatehub/updatehub.c
+index 984d6370351..12eb3f91e07 100644
+--- a/subsys/mgmt/updatehub/updatehub.c
++++ b/subsys/mgmt/updatehub/updatehub.c
+@@ -214,6 +214,7 @@ static bool start_coap_client(void)
+ 		return false;
+ 	}
+ 
++	ret = -1;
+ 	ctx.sock = zsock_socket(addr->ai_family, NET_SOCK_DGRAM, protocol);
+ 	if (ctx.sock < 0) {
+ 		LOG_ERR("Failed to create UDP socket");
+-- 
+2.56.0
+

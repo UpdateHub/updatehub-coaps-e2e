@@ -1,7 +1,7 @@
-From e94cb1a84eced5bc8a6822955b5cfd4646f291cf Mon Sep 17 00:00:00 2001
-From: Otavio Salvador <otavio@ossystems.com.br>
+From ded67774591eeb08850fd9c4a8a9b0bb7e99e9b4 Mon Sep 17 00:00:00 2001
+From: Otavio Salvador <otavio@ossystems.tech>
 Date: Fri, 13 Nov 2026 13:49:28 -0300
-Subject: [PATCH 4/4] samples: mgmt: updatehub: pin the UpdateHub root CAs for
+Subject: [PATCH 5/5] samples: mgmt: updatehub: pin the UpdateHub root CAs for
  DTLS
 
 The DTLS build registered a server certificate and its private key as
@@ -32,7 +32,7 @@ an UpdateHub root CA, and devices only need the roots:
   dropped
 - rewrite README step 2.2 accordingly
 
-Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
+Signed-off-by: Otavio Salvador <otavio@ossystems.tech>
 ---
  samples/subsys/mgmt/updatehub/CMakeLists.txt  |  19 +++---
  samples/subsys/mgmt/updatehub/Kconfig         |  10 +++

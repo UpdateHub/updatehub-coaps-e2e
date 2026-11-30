@@ -13,10 +13,11 @@ bundle also succeeds (see "Production probe").
 
 ## Zephyr series
 
-Base: main `5ac3f201979` (`patches/main`), rebased from `c4647e2491f` after
-main renamed `overlay-dtls.conf` to `dtls.conf`; the e2e suite passed again on
-the new base. The same four commits cherry-pick cleanly onto v4.5-branch
-`cc8e9835a3d` (`patches/v4.5`), where the file keeps its old name.
+Base: main `add26c03d61` (`patches/main`). The series was first tested on
+`c4647e2491f` and rebased twice; on `5ac3f201979` it took main's rename of
+`overlay-dtls.conf` to `dtls.conf`. The e2e suite passed on each base. The
+same five commits cherry-pick cleanly onto v4.5-branch `cc8e9835a3d`
+(`patches/v4.5`), where the file keeps its old name.
 `scripts/setup-workspace.sh` recreates either tree. Every commit builds on its
 own. The footprint figures below were measured on `c4647e2491f`.
 
@@ -35,20 +36,26 @@ SphinxLint, YAMLLint, BinaryFiles and the other file checks. Notes:
 Twister `--build-only` builds all three `tests.yaml` configurations on
 frdm_k64f with no warnings (warnings are errors).
 
-1. **mgmt: updatehub: set the DTLS server host name.** The library never set
+1. **mgmt: updatehub: report start_coap_client() failures.** `ret` stayed 0
+   after the server name resolved, so a failure to create the socket, set a
+   TLS option, connect or prepare the poll descriptors returned success and
+   leaked the socket. Found by the Zephyr AI review on the PR. The negative
+   scenarios exercise this path: the handshake fails in `connect`, and the
+   client now reports the error. A bug fix and backport candidate.
+2. **mgmt: updatehub: set the DTLS server host name.** The library never set
    `ZSOCK_TLS_HOSTNAME`. Without it, on main mbedTLS aborts verification
    (`Certificate verification without having set hostname`, -0x5d80; this
    was reproduced). v4.5's socket layer sets `""` instead, which by code
    reading can never match. A bug fix and backport candidate.
-2. **mgmt: updatehub: allow overriding the server address.**
+3. **mgmt: updatehub: allow overriding the server address.**
    `CONFIG_UPDATEHUB_SERVER` is now always available. It defaults to
    `coap.updatehub.io` when `UPDATEHUB_CE=n` and must still be set with CE,
    so existing configurations keep their behaviour. The sample's 802.15.4
-   and OpenThread overlays already set it without CE, which was silently
+   and OpenThread config files already set it without CE, which was silently
    ignored before; it now takes effect.
-3. **mgmt: updatehub: make the DTLS security tag configurable.**
+4. **mgmt: updatehub: make the DTLS security tag configurable.**
    `CONFIG_UPDATEHUB_DTLS_SEC_TAG`, default 1.
-4. **samples: mgmt: updatehub: pin the UpdateHub root CAs for DTLS.**
+5. **samples: mgmt: updatehub: pin the UpdateHub root CAs for DTLS.**
    - Ships production roots R1 and R2 as `src/certificates/updatehub-root-ca.pem`.
      R1 has SHA-256 `D2:D8:AB:…:49:3E` and signs the server; R2 has
      `73:E8:0C:…:C2:AB` and is the standby. Both are ECDSA P-256 and valid

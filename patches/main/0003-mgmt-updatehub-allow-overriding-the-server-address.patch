@@ -1,7 +1,7 @@
-From ad5aa291b7f949cbc716e6d4d97d9f4eca209f3c Mon Sep 17 00:00:00 2001
-From: Otavio Salvador <otavio@ossystems.com.br>
+From 8a70f090646c32c59373dafa222f1b63d98d2450 Mon Sep 17 00:00:00 2001
+From: Otavio Salvador <otavio@ossystems.tech>
 Date: Fri, 13 Nov 2026 13:07:25 -0300
-Subject: [PATCH 2/4] mgmt: updatehub: allow overriding the server address
+Subject: [PATCH 3/5] mgmt: updatehub: allow overriding the server address
 
 UPDATEHUB_SERVER was only available together with UPDATEHUB_CE, so a
 build talking to UpdateHub Cloud always used coap.updatehub.io. That
@@ -10,11 +10,11 @@ server without pretending to be a Community Edition deployment.
 
 Make the option always available and default it to the Cloud server
 when UPDATEHUB_CE is disabled. Configurations that enable UPDATEHUB_CE
-keep their behaviour. The sample's 802.15.4 and OpenThread overlays
-already set UPDATEHUB_SERVER without UPDATEHUB_CE, which was silently
-ignored; they now take effect as intended.
+keep their behaviour. The sample's 802.15.4 and OpenThread config
+files already set UPDATEHUB_SERVER without UPDATEHUB_CE, which was
+silently ignored; they now take effect as intended.
 
-Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
+Signed-off-by: Otavio Salvador <otavio@ossystems.tech>
 ---
  samples/subsys/mgmt/updatehub/README.rst |  3 ++-
  subsys/mgmt/updatehub/Kconfig            | 10 ++++++----
@@ -23,7 +23,7 @@ Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
  4 files changed, 12 insertions(+), 22 deletions(-)
 
 diff --git a/samples/subsys/mgmt/updatehub/README.rst b/samples/subsys/mgmt/updatehub/README.rst
-index 0e973dda029..6c7ac40a0dc 100644
+index 809cdc6fc7f..0a5e1bceb1b 100644
 --- a/samples/subsys/mgmt/updatehub/README.rst
 +++ b/samples/subsys/mgmt/updatehub/README.rst
 @@ -145,7 +145,8 @@ value will select UpdateHub-CE otherwise ``n`` selects UpdateHub Cloud.
@@ -37,7 +37,7 @@ index 0e973dda029..6c7ac40a0dc 100644
  Set :kconfig:option:`CONFIG_UPDATEHUB_POLL_INTERVAL` with the polling period of your
  preference, remembering that the limit is between 0 and 43200 minutes
 diff --git a/subsys/mgmt/updatehub/Kconfig b/subsys/mgmt/updatehub/Kconfig
-index fcb633d4173..0403ce49795 100644
+index 2672e431653..06687cd077b 100644
 --- a/subsys/mgmt/updatehub/Kconfig
 +++ b/subsys/mgmt/updatehub/Kconfig
 @@ -57,11 +57,13 @@ config UPDATEHUB_CE
@@ -86,7 +86,7 @@ index b844b5a789b..0ad89b165d2 100644
  updatehub_shell_error:
  	if (device_id) {
 diff --git a/subsys/mgmt/updatehub/updatehub.c b/subsys/mgmt/updatehub/updatehub.c
-index ee6ba4c6546..c4a1a4c1ed6 100644
+index 080e1ee65f3..c91dad4f351 100644
 --- a/subsys/mgmt/updatehub/updatehub.c
 +++ b/subsys/mgmt/updatehub/updatehub.c
 @@ -42,12 +42,6 @@ LOG_MODULE_REGISTER(updatehub, CONFIG_UPDATEHUB_LOG_LEVEL);
@@ -111,7 +111,7 @@ index ee6ba4c6546..c4a1a4c1ed6 100644
  		if (ret == 0) {
  			break;
  		}
-@@ -233,8 +227,8 @@ static bool start_coap_client(void)
+@@ -234,8 +228,8 @@ static bool start_coap_client(void)
  		goto error;
  	}
  
