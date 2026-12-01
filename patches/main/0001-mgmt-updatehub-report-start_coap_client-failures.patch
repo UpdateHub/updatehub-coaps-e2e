@@ -1,4 +1,4 @@
-From 89f26ab7ae919b04f7c90e4efe02841c66fbff2f Mon Sep 17 00:00:00 2001
+From d69431ed36009d1f4d4b9d5e47ecd655dc8b676f Mon Sep 17 00:00:00 2001
 From: Otavio Salvador <otavio@ossystems.tech>
 Date: Thu, 26 Nov 2026 16:30:30 -0300
 Subject: [PATCH 1/5] mgmt: updatehub: report start_coap_client() failures

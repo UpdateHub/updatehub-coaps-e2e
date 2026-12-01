@@ -13,11 +13,13 @@ bundle also succeeds (see "Production probe").
 
 ## Zephyr series
 
-Base: main `add26c03d61` (`patches/main`). The series was first tested on
-`c4647e2491f` and rebased twice; on `5ac3f201979` it took main's rename of
-`overlay-dtls.conf` to `dtls.conf`. The e2e suite passed on each base. The
-same five commits cherry-pick cleanly onto v4.5-branch `cc8e9835a3d`
-(`patches/v4.5`), where the file keeps its old name.
+Base: main `9146f5a92f7` (`patches/main`). The series was first tested on
+`c4647e2491f` and rebased several times. On `5ac3f201979` it took main's
+rename of `overlay-dtls.conf` to `dtls.conf`. On `9146f5a92f7` the sample
+option became `SAMPLE_ROOT_CA_FILE`, because the new KconfigPrefix compliance
+check requires the `SAMPLE_` prefix in samples. The e2e suite passed on each
+base. The same five commits cherry-pick cleanly onto v4.5-branch
+`cc8e9835a3d` (`patches/v4.5`), where the file keeps its old name.
 `scripts/setup-workspace.sh` recreates either tree. Every commit builds on its
 own. The footprint figures below were measured on `c4647e2491f`.
 
@@ -63,7 +65,7 @@ frdm_k64f with no warnings (warnings are errors).
    - Registers the bundle as `TLS_CREDENTIAL_CA_CERTIFICATE` under
      `UPDATEHUB_DTLS_SEC_TAG` and drops the private key and the old RSA
      certificate (expired in 2020).
-   - Adds `CONFIG_UPDATEHUB_SAMPLE_ROOT_CA_FILE` so the roots can be swapped.
+   - Adds `CONFIG_SAMPLE_ROOT_CA_FILE` so the roots can be swapped.
    - Moves `dtls.conf` to ECDHE-ECDSA-AES128-GCM-SHA256 with extended
      master secret and PEM parsing, and sets a 24 KiB mbedTLS heap.
    - Rewrites README step 2.2.

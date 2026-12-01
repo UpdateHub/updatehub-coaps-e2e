@@ -57,7 +57,7 @@ scripts/devshell scripts/footprint.sh frdm_k64f
    production: two roots, R1 signing the server and R2 as the standby,
    shipped to the device as one PEM bundle.
 2. Builds the sample with `dtls.conf`, the dev bundle as
-   `CONFIG_UPDATEHUB_SAMPLE_ROOT_CA_FILE`, and `CONFIG_UPDATEHUB_SERVER`
+   `CONFIG_SAMPLE_ROOT_CA_FILE`, and `CONFIG_UPDATEHUB_SERVER`
    pointing at the local server (`localhost`, or `10.0.2.2` under QEMU slirp).
 3. Positive scenarios: the device boots and probes (no update), the harness
    publishes an image, runs `updatehub run` on the device shell, and waits

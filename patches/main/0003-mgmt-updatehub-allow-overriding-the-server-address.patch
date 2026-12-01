@@ -1,4 +1,4 @@
-From 8a70f090646c32c59373dafa222f1b63d98d2450 Mon Sep 17 00:00:00 2001
+From 4c5c7df7ffce66dce288aaf6347ad2757c9a3ef7 Mon Sep 17 00:00:00 2001
 From: Otavio Salvador <otavio@ossystems.tech>
 Date: Fri, 13 Nov 2026 13:07:25 -0300
 Subject: [PATCH 3/5] mgmt: updatehub: allow overriding the server address

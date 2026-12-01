@@ -1,4 +1,4 @@
-From 45ea7b738f369d984a698e07dc454fdadde533b7 Mon Sep 17 00:00:00 2001
+From 4f7f273e54bc02c04f658bd94a166b7b3c1ca1b2 Mon Sep 17 00:00:00 2001
 From: Otavio Salvador <otavio@ossystems.tech>
 Date: Fri, 13 Nov 2026 13:07:39 -0300
 Subject: [PATCH 4/5] mgmt: updatehub: make the DTLS security tag configurable

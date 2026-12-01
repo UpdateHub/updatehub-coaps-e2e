@@ -345,7 +345,7 @@ def main():
 
     common_extra = [
         f"-DCONFIG_UPDATEHUB_COAP_BLOCK_SIZE_EXP={args.block_size_exp}",
-        f'-DCONFIG_UPDATEHUB_SAMPLE_ROOT_CA_FILE="{env.out / "testpki" / "dev-roots.pem"}"',
+        f'-DCONFIG_SAMPLE_ROOT_CA_FILE="{env.out / "testpki" / "dev-roots.pem"}"',
     ]
     native = [CONF / "e2e.conf", CONF / "native_sim.conf"]
     targets = {

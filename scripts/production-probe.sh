@@ -18,7 +18,7 @@ subprocess.run([sys.executable, "-m", "west", "build", "-p", "-b", "native_sim/n
                 f"-DEXTRA_CONF_FILE=dtls.conf;{c}/native_sim.conf;{c}/tls-debug.conf;{c}/production-probe.conf"],
                cwd=f"{e2e}/ws", check=True, stdout=subprocess.DEVNULL)
 PY
-grep -E '^CONFIG_UPDATEHUB_(SERVER|SAMPLE_ROOT_CA_FILE|PRODUCT_UID)=' "$b/zephyr/.config"
+grep -E '^CONFIG_(UPDATEHUB_SERVER|SAMPLE_ROOT_CA_FILE|UPDATEHUB_PRODUCT_UID)=' "$b/zephyr/.config"
 "$e2e/scripts/make-images.sh" "$e2e/run/img" >/dev/null
 cp "$e2e/run/img/flash.bin" "$l/flash.bin"
 "$b/zephyr/zephyr.exe" --flash="$l/flash.bin" </dev/null >"$l/device.raw" 2>&1 &

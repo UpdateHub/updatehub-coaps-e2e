@@ -1,4 +1,4 @@
-From 837bd76c2fa0cc8fb8fab57ec40539fe6a823e12 Mon Sep 17 00:00:00 2001
+From 5233bd6a77c4cdeea27a3204b7eae44f5452c8ee Mon Sep 17 00:00:00 2001
 From: Otavio Salvador <otavio@ossystems.tech>
 Date: Fri, 13 Nov 2026 13:07:13 -0300
 Subject: [PATCH 2/5] mgmt: updatehub: set the DTLS server host name

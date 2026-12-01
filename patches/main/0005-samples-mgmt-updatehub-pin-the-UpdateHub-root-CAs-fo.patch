@@ -1,4 +1,4 @@
-From ded67774591eeb08850fd9c4a8a9b0bb7e99e9b4 Mon Sep 17 00:00:00 2001
+From 7ddae7cee43b5353cc7cf9d47ce6ca24f18c3ccc Mon Sep 17 00:00:00 2001
 From: Otavio Salvador <otavio@ossystems.tech>
 Date: Fri, 13 Nov 2026 13:49:28 -0300
 Subject: [PATCH 5/5] samples: mgmt: updatehub: pin the UpdateHub root CAs for
@@ -21,8 +21,8 @@ an UpdateHub root CA, and devices only need the roots:
   credentials hold one credential per type and tag, so the roots are
   kept as a single NUL-terminated PEM bundle, which Mbed TLS parses
   into one CA chain
-- add UPDATEHUB_SAMPLE_ROOT_CA_FILE so the roots can be replaced, for
-  example to test against a local server
+- add SAMPLE_ROOT_CA_FILE so the roots can be replaced, for example
+  to test against a local server
 - switch dtls.conf to TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
   with extended master secret and PEM parsing. A handshake peaks at
   about 10 KiB of Mbed TLS heap, but the first-fit allocator fragments
@@ -36,20 +36,20 @@ Signed-off-by: Otavio Salvador <otavio@ossystems.tech>
 ---
  samples/subsys/mgmt/updatehub/CMakeLists.txt  |  19 +++---
  samples/subsys/mgmt/updatehub/Kconfig         |  10 +++
- samples/subsys/mgmt/updatehub/README.rst      |  58 +++++++++++-------
+ samples/subsys/mgmt/updatehub/README.rst      |  57 +++++++++++-------
  samples/subsys/mgmt/updatehub/dtls.conf       |  16 +++--
- .../mgmt/updatehub/src/c_certificates.h       |  17 +++--
+ .../mgmt/updatehub/src/c_certificates.h       |  17 +++---
  .../updatehub/src/certificates/privkey.der    | Bin 1218 -> 0 bytes
  .../updatehub/src/certificates/servercert.der | Bin 879 -> 0 bytes
  .../src/certificates/updatehub-root-ca.pem    |  29 +++++++++
  samples/subsys/mgmt/updatehub/src/main.c      |  16 +----
- 9 files changed, 103 insertions(+), 62 deletions(-)
+ 9 files changed, 102 insertions(+), 62 deletions(-)
  delete mode 100644 samples/subsys/mgmt/updatehub/src/certificates/privkey.der
  delete mode 100644 samples/subsys/mgmt/updatehub/src/certificates/servercert.der
  create mode 100644 samples/subsys/mgmt/updatehub/src/certificates/updatehub-root-ca.pem
 
 diff --git a/samples/subsys/mgmt/updatehub/CMakeLists.txt b/samples/subsys/mgmt/updatehub/CMakeLists.txt
-index 8356b458c9d..94efd0b19ba 100644
+index 8356b458c9d..4003c32ba42 100644
 --- a/samples/subsys/mgmt/updatehub/CMakeLists.txt
 +++ b/samples/subsys/mgmt/updatehub/CMakeLists.txt
 @@ -13,16 +13,11 @@ project(updatehub)
@@ -68,7 +68,7 @@ index 8356b458c9d..94efd0b19ba 100644
 -            ${gen_dir}/${inc_file}.inc
 -            )
 -    endforeach()
-+  get_filename_component(root_ca ${CONFIG_UPDATEHUB_SAMPLE_ROOT_CA_FILE}
++  get_filename_component(root_ca ${CONFIG_SAMPLE_ROOT_CA_FILE}
 +    ABSOLUTE BASE_DIR ${CMAKE_CURRENT_SOURCE_DIR}
 +  )
 +  generate_inc_file_for_target(app
@@ -77,14 +77,14 @@ index 8356b458c9d..94efd0b19ba 100644
 +  )
  endif()
 diff --git a/samples/subsys/mgmt/updatehub/Kconfig b/samples/subsys/mgmt/updatehub/Kconfig
-index 4ff7572e1a2..60820319382 100644
+index 4ff7572e1a2..c495528bd19 100644
 --- a/samples/subsys/mgmt/updatehub/Kconfig
 +++ b/samples/subsys/mgmt/updatehub/Kconfig
 @@ -29,4 +29,14 @@ config UPDATEHUB_SAMPLE_WIFI_PSK
  	default "secret_passwd"
  endif
  
-+config UPDATEHUB_SAMPLE_ROOT_CA_FILE
++config SAMPLE_ROOT_CA_FILE
 +	string "UpdateHub root CA certificates (PEM)"
 +	default "src/certificates/updatehub-root-ca.pem"
 +	depends on UPDATEHUB_DTLS
@@ -96,10 +96,10 @@ index 4ff7572e1a2..60820319382 100644
 +
  source "Kconfig.zephyr"
 diff --git a/samples/subsys/mgmt/updatehub/README.rst b/samples/subsys/mgmt/updatehub/README.rst
-index 0a5e1bceb1b..ca98253d70e 100644
+index 0a5e1bceb1b..553926c4aba 100644
 --- a/samples/subsys/mgmt/updatehub/README.rst
 +++ b/samples/subsys/mgmt/updatehub/README.rst
-@@ -103,30 +103,44 @@ Step 2.2: UpdateHub Cloud
+@@ -103,30 +103,43 @@ Step 2.2: UpdateHub Cloud
  The UpdateHub Cloud is an enterprise-grade solution.  It provides almost same
  resources than UpdateHub-CE with the DTLS as main diferential.  For more
  details on how to use the UpdateHub Cloud please refer to the documentation on
@@ -148,11 +148,10 @@ index 0a5e1bceb1b..ca98253d70e 100644
 +standby root.  Zephyr keeps one credential per type and security tag, so several
 +roots must share one PEM file rather than be added one by one.
 +
-+To test against a server of your own, build with
-+``CONFIG_UPDATEHUB_SAMPLE_ROOT_CA_FILE`` pointing to a PEM file with the root
-+CA that signs that server's certificate, and set
-+:kconfig:option:`CONFIG_UPDATEHUB_SERVER` to a name present in the server
-+certificate.
++To test against a server of your own, build with ``CONFIG_SAMPLE_ROOT_CA_FILE``
++pointing to a PEM file with the root CA that signs that server's certificate,
++and set :kconfig:option:`CONFIG_UPDATEHUB_SERVER` to a name present in the
++server certificate.
  
 +.. note::
  

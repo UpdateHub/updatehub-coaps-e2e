@@ -13,7 +13,7 @@ set -euo pipefail
 series=${1:-main}
 e2e=$(cd "$(dirname "$0")/.." && pwd)
 case $series in
-main) ws=$e2e/ws rev=add26c03d61f469481fefca6256da82a3aff831a ;;
+main) ws=$e2e/ws rev=9146f5a92f7b111feed863ff61762331806f378b ;;
 v4.5) ws=$e2e/ws45 rev=cc8e9835a3de0dbcbe18207688c9a05b097c7d04 ;;
 *) echo "unknown series: $series" >&2; exit 1 ;;
 esac
